@@ -732,7 +732,7 @@ var PLAYED=[
   ['2026-10-31','US','BS',116,77],['2026-11-01','MM','NF',89,90],['2026-11-04','NF','CF',75,64],['2026-11-07','NF','US',95,73],['2026-11-07','BH','MM',85,77],
   ['2026-11-07','SC','NB',91,97],['2026-11-07','AC','BM',99,71],['2026-11-08','AM','BS',108,45],['2026-11-10','AM','CF',84,61],
   ['2026-11-13','BS','NF',53,100],['2026-11-13','NB','AC',60,113],['2026-11-15','MM','SC',104,56],['2026-11-15','BM','AM',73,86],['2026-11-15','US','BH',88,65],['2026-11-18','BH','CF',78,68],['2026-11-20','US','SC',99,51],
-  ['2026-11-21','BS','BH',60,87],['2026-11-21','NB','BM',72,121],['2026-11-21','NF','AM',103,90],['2026-11-22','MM','AC',73,105],['2026-11-25','MM','CF',97,63],['2026-11-27','AM','NB',126,71]
+  ['2026-11-21','BS','BH',60,87],['2026-11-21','NB','BM',72,121],['2026-11-21','NF','AM',103,90],['2026-11-22','MM','AC',73,105],['2026-11-25','MM','CF',97,63],['2026-11-27','AM','NB',126,71],['2026-11-28','AC','US',103,71],['2026-11-28','BH','NF',69,81],['2026-11-28','SC','BS',85,95]
 ];
 /* Anpfiff und Halle der gespielten Heffingen-Spiele (Kalender SH Heffingen), Schlüssel = Datum */
 var META={
@@ -746,7 +746,8 @@ var META={
   '2026-10-31':{time:'20:00',place:'Heffingen',addr:HALL},
   '2026-11-07':{time:'18:00',place:'Reuler',addr:'Hall Sportif, 9768 Reuler'},
   '2026-11-15':{time:'17:00',place:'Heffingen',addr:HALL},
-  '2026-11-20':{time:'20:30',place:'Heffingen',addr:HALL}
+  '2026-11-20':{time:'20:30',place:'Heffingen',addr:HALL},
+  '2026-11-28':{time:'20:00',place:'Contern',addr:'Centre Scolaire et Sportif, 40 rue de Syren, 5316 Contern'}
 };
 /* Pokalspiele (Loterie Nationale Coupe), Ergebnis aus Sicht von US Heffingen */
 var CUPGAMES=[
@@ -755,7 +756,6 @@ var CUPGAMES=[
 ];
 /* Kommende Spiele der ersten Herren-Mannschaft (Nationale 2 Hommes, Kürzel SH) */
 var FIXTURES=[
-  {id:'f9', date:'2026-11-28',time:'20:00',place:'Contern',     addr:'Centre Scolaire et Sportif, 40 rue de Syren, 5316 Contern', h:'AB Contern', a:'US Heffingen', cat:'SH',lg:LEAGUE},
   {id:'f10',date:'2026-12-02',time:'19:00',place:'Luxembourg-Fetschenhof', addr:'Institut National des Sports, 66 route de Trèves, 2630 Luxembourg-Fetschenhof', h:'CFBB U18', a:'US Heffingen', cat:'SH',lg:LEAGUE},
   {id:'f11',date:'2026-12-05',time:'20:00',place:'Heffingen',   addr:HALL, h:'US Heffingen',       a:'BC Mess',              cat:'SH',lg:LEAGUE},
   {id:'f12',date:'2026-12-12',time:'20:00',place:'Heffingen',   addr:HALL, h:'US Heffingen',       a:'Nitia Bettembourg',    cat:'SH',lg:LEAGUE},
@@ -800,7 +800,8 @@ var BOX={
   '2026-10-31':{q:[[27,14],[28,18],[34,28],[27,17]],p:[['oly',4,16,3,5,1,1],['wil',5,33,2,11,3,1],['mel',6,3,0,0,1,1],['sch',7,21,4,4,3,1],['urw',8,4,2,1,0,0],['bou',9,14,2,6,0,1],['bri',10,5,0,1,1,0],['jun',11,2,0,1,0,0],['jac',12,8,4,2,0,0],['hes',13,5,3,1,0,0],['roc',14,5,1,2,0,0],['ste',15,0,0,0,0,0]]},
   '2026-11-07':{q:[[18,25],[17,24],[20,24],[18,22]],p:[['oly',4,12,1,1,3,1],['wil',5,23,7,8,0,1],['mel',6,2,0,1,0,0],['sch',7,0,0,0,0,1],['urw',8,0,0,0,0,0],['bou',9,4,0,2,0,1],['bri',10,0,0,0,0,0],['jun',11,0,0,0,0,0],['jac',12,2,0,1,0,0],['hes',13,2,0,1,0,0],['roc',14,3,0,0,1,0],['urb',15,25,2,10,1,1]]},
   '2026-11-15':{q:[[23,17],[21,16],[17,15],[27,17]],p:[['oly',4,10],['wil',5,26],['mel',6,3],['sch',7,9],['ste',8,3],['bou',9,12],['bri',10,0],['jun',11,3],['jac',12,6],['hes',13,0],['roc',14,0],['urb',15,16]]},
-  '2026-11-20':{q:[[34,10],[21,20],[17,8],[27,13]],p:[['oly',4,9],['wil',5,23],['mel',6,0],['ste',7,11],['urw',8,8],['bou',9,6],['bri',10,1],['jun',11,4],['jac',12,8],['hes',13,8],['roc',14,0],['urb',15,21]]}
+  '2026-11-20':{q:[[34,10],[21,20],[17,8],[27,13]],p:[['oly',4,9],['wil',5,23],['mel',6,0],['ste',7,11],['urw',8,8],['bou',9,6],['bri',10,1],['jun',11,4],['jac',12,8],['hes',13,8],['roc',14,0],['urb',15,21]]},
+  '2026-11-28':{q:[[16,25],[20,23],[26,30],[9,25]],p:[['oly',4,7],['wil',5,27],['mel',6,2],['sch',7,10],['urw',8,0],['bou',9,13],['bri',10,0],['jun',11,0],['jac',12,6],['hes',13,0],['urb',15,6]]}
 };
 
 /* ---------- Teams des Clubs: jedes Team hat eigene Daten; useTeam() schaltet die globalen Variablen um ---------- */
@@ -957,9 +958,9 @@ TEAMS.u16m={key:'u16m',ics:'SCHEF',label:'Men U16',club:'US Heffingen',league:'U
     {id:'u163',date:'2026-10-11',time:'17:15',place:'Dudelange',addr:'c.s. Hartmann - salle Grimler, rue Nic Biever, 3425 Dudelange',h:'T71 Dudelange C',a:'US Heffingen',us:61,them:73,lg:'U16 Division 5'},
     {id:'u164',date:'2026-10-17',time:'15:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Mambra Mamer B',us:58,them:61,lg:'U16 Division 5'},
     {id:'u165',date:'2026-10-25',time:'14:00',place:'Luxembourg-Limpertsberg',addr:'Tramsschapp Luxembourg, 47a, rue Ermesinde, 1469 Luxembourg-Limpertsberg',h:'Racing Luxembourg B',a:'US Heffingen',us:49,them:71,lg:'U16 Division 5'},
-    {id:'u166',date:'2026-11-21',time:'16:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Mambra Mamer B',us:74,them:68,lg:'U16 Division 5'}
+    {id:'u166',date:'2026-11-21',time:'16:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Mambra Mamer B',us:74,them:68,lg:'U16 Division 5'},
+    {id:'u167',date:'2026-11-28',time:'15:00',place:'Bascharage',addr:'Hall op Acker, 83a, avenue de Luxembourg, 4950 Bascharage',h:'Bascharage Hedgehogs',a:'US Heffingen',us:60,them:71,lg:'U16 Division 5'}
   ],FIXTURES:[
-    {id:'u167',date:'2026-11-28',time:'15:00',place:'Bascharage',addr:'Hall op Acker, 83a, avenue de Luxembourg, 4950 Bascharage',h:'Bascharage Hedgehogs',a:'US Heffingen',lg:'U16 Division 5'},
     {id:'u168',date:'2026-12-06',time:'15:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Racing Luxembourg B',lg:'U16 Division 5'},
     {id:'u169',date:'2026-12-12',time:'15:15',place:'Niederkorn',addr:'Centre Sportif Niederkorn, rue J.B. Scharlé, 4666 Niederkorn',h:'Kordall Steelers',a:'US Heffingen',lg:'U16 Division 5'}
   ],TRAINING_WEEK:[],PLAYERS:{sousagxav:{s:'S.',g:'Xavier'},vyroubjan:{s:'V.',g:'Jan'},steinmmex:{s:'S.',g:'Mex'},seylerjim:{s:'S.',g:'Jim'},schlimbas:{s:'S.',g:'Bastian'},fuchskale:{s:'F.',g:'Alex Noah'},almeiddei:{s:'A.',g:'Deivys'},dostermet:{s:'D.',g:'Mett'},harisim:{s:'H.',g:'Simon'},kasstim:{s:'K.',g:'Tim Yeong-Jun'},vazperdie:{s:'V.',g:'Diego'},hostermic:{s:'H.',g:'Michael'}},BOX:{
@@ -1018,10 +1019,10 @@ TEAMS.u16w={key:'u16w',ics:'FSHEF',label:'Women U16',club:'US Heffingen',league:
     {id:'w163',date:'2026-10-11',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Basket Esch',us:47,them:57,lg:'U16 Division 2'},
     {id:'w164',date:'2026-10-17',time:'11:00',place:'Echternach',addr:'Hall Sportif, rue de la Chapelle, 6419 Echternach',h:'BBC East Side Pirates',a:'US Heffingen',us:49,them:74,lg:'U16 Division 2'},
     {id:'w165',date:'2026-11-14',time:'14:30',place:'Bertrange',addr:'salle Niki Bettendorf, 2, beim Schlass, 8058 Bertrange',h:'Sparta Bertrange',a:'US Heffingen',us:34,them:59,lg:'U16 Division 2'},
-    {id:'w166',date:'2026-11-21',time:'18:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'T71 Dudelange B',us:54,them:65,lg:'U16 Division 2'}
+    {id:'w166',date:'2026-11-21',time:'18:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'T71 Dudelange B',us:54,them:65,lg:'U16 Division 2'},
+    {id:'w168',date:'2026-11-28',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'BBC East Side Pirates',us:51,them:60,lg:'U16 Division 2'}
   ],FIXTURES:[
     {id:'w167',date:'2026-11-26',time:'17:00',place:'Wasserbillig',addr:'Centre Sportif, route de Luxembourg, 6633 Wasserbillig',h:'BBC East Side Pirates',a:'US Heffingen',lg:CUP,round:'Forfeit'},
-    {id:'w168',date:'2026-11-28',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'BBC East Side Pirates',lg:'U16 Division 2'},
     {id:'w169',date:'2026-12-05',time:'15:45',place:'Walferdange',addr:'c.s.\'Prince Henri\' nouv. salle, Walferdange',h:'Résidence Walferdange',a:'US Heffingen',lg:'U16 Division 2'},
     {id:'w1610',date:'2026-12-13',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Telstar Hesperange',lg:'U16 Division 2'}
   ],TRAINING_WEEK:[],PLAYERS:{kriepslou:{s:'K.',g:'Lou'},glodencha:{s:'G.',g:'Charlyne'},dosterlei:{s:'D.',g:'Léini'},rolleshan:{s:'R.',g:'Hannah'},meyersnin:{s:'M.',g:'Nina'},mortoname:{s:'M.',g:'Amelia Joan'},bendersar:{s:'B.',g:'Sarah'},kieffeell:{s:'K.',g:'Ella'},kugenelen:{s:'K.',g:'Lena'},hofliglor:{s:'H.',g:'Lory Josephine'},pooscha:{s:'P.',g:'Charlotte'},alvesnisa:{s:'A.',g:'Isabella'}},BOX:{
