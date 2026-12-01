@@ -695,7 +695,7 @@ html.tab-clubhome .hsel,html.tab-homeedit .hsel{display:none}
     <section class="view" id="v-squad" hidden></section>
     <section class="view" id="v-training" hidden></section>
   </main>
-  <p class="asof">As of 30 Nov 2026 · Data from luxembourg.basketball</p>
+  <p class="asof">As of 1 Dec 2026 · Data from luxembourg.basketball</p>
 </div>
 <div id="spband" aria-label="Partners"></div>
 <div class="tabs">
@@ -937,9 +937,9 @@ TEAMS.u22m={key:'u22m',ics:'EHHEF',label:'Men U22',club:'US Heffingen',league:'U
     {id:'u221',date:'2026-10-11',time:'18:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Nitia Bettembourg',us:91,them:30,lg:'U22 N2'},
     {id:'u222',date:'2026-10-18',time:'18:45',place:'Mamer',addr:'Centre Sportif \'Nic. Frantz\', 1, rue de Bertrange, 8216 Mamer',h:'Mambra Mamer',a:'US Heffingen',us:57,them:66,lg:'U22 N2'},
     {id:'u223',date:'2026-10-26',time:'20:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Vibball Luxembourg',us:68,them:58,lg:'U22 N2'},
-    {id:'u224',date:'2026-11-08',time:'18:00',place:'Reuler',addr:'Hall Sportif, 9768 Reuler',h:'North Fox',a:'US Heffingen',us:84,them:60,lg:'U22 N2'}
+    {id:'u224',date:'2026-11-08',time:'18:00',place:'Reuler',addr:'Hall Sportif, 9768 Reuler',h:'North Fox',a:'US Heffingen',us:84,them:60,lg:'U22 N2'},
+    {id:'u225',date:'2026-11-30',time:'19:00',place:'Luxembourg',addr:'hall sportif ISL 1, 36, blv Pierre Dupond, 1430 Luxembourg',h:'Vibball Luxembourg',a:'US Heffingen',us:51,them:71,lg:'U22 N2'}
   ],FIXTURES:[
-    {id:'u225',date:'2026-11-30',time:'19:00',place:'Luxembourg',addr:'hall sportif ISL 1, 36, blv Pierre Dupond, 1430 Luxembourg',h:'Vibball Luxembourg',a:'US Heffingen',lg:'U22 N2'},
     {id:'u226',date:'2026-12-07',time:'20:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'BC Mess',lg:'U22 N2'},
     {id:'u227',date:'2026-12-20',time:'14:00',place:'Bettembourg',addr:'centre sportif hall, 30, rue J. H. Polk, 3275 Bettembourg',h:'Nitia Bettembourg',a:'US Heffingen',lg:'U22 N2'},
     {id:'u228',date:'2027-01-11',time:'20:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Mambra Mamer',lg:'U22 N2'},
@@ -950,7 +950,7 @@ TEAMS.u22m={key:'u22m',ics:'EHHEF',label:'Men U22',club:'US Heffingen',league:'U
     '2026-10-26':{q:[[17,14],[23,16],[9,14],[19,14]],p:[['daemsmax',5,0],['solomojam',6,0],['steinmeth',7,13],['elchertun',8,7],['rocknil',9,12],['schudeger',11,20],['alvesngus',12,4],['hessdan',13,12]]},
     '2026-11-08':{q:[[28,15],[17,12],[22,14],[17,19]],p:[['daemsmax',4,0],['schudeger',5,15],['solomojam',6,0],['elchertun',8,9],['alvesngus',10,12],['hessdan',13,20],['rocknil',14,28]]}
   },
-  table:[["Mambra Mamer", 5, 4, 1, 254, 184, 9], ["US Heffingen", 5, 4, 1, 320, 214, 9], ["Vibball Luxembourg", 5, 4, 1, 346, 286, 9], ["North Fox", 6, 2, 4, 331, 392, 7], ["Nitia Bettembourg", 6, 1, 5, 414, 467, 7], ["BC Mess", 5, 1, 4, 207, 329, 4]]};
+  table:[["Vibball Luxembourg", 6, 5, 1, 417, 337, 11], ["Mambra Mamer", 6, 5, 1, 343, 248, 11], ["US Heffingen", 6, 4, 2, 371, 285, 10], ["North Fox", 6, 2, 4, 331, 392, 7], ["Nitia Bettembourg", 6, 1, 5, 414, 467, 7], ["BC Mess", 6, 1, 5, 271, 418, 5]]};
 TEAMS.u16m={key:'u16m',ics:'SCHEF',label:'Men U16',club:'US Heffingen',league:'U16 Division 5',heading:'U16 Division 5 Men',sub:'Men U16 · Division 5 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     {id:'u161',date:'2026-10-03',time:'14:45',place:'Contern',addr:'Centre Scolaire et Sportif, 40, rue de Syren, 5316 Contern',h:'AB Contern B',a:'US Heffingen',us:65,them:64,lg:'U16 Division 5'},
@@ -2268,7 +2268,7 @@ function welcomeInit(){
 }
 
 /* ---------- Naechtliche Daten von luxembourg.basketball (data/flbb.json, siehe scripts/update-flbb.mjs) ---------- */
-var ASOF_D=new Date(2026,10,30);
+var ASOF_D=new Date(2026,11,1);
 function asof(){try{return ASOF_D.toLocaleDateString(LANG==='en'?'en-GB':LANG,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ASOF_D.toDateString()}}
 var RND={'1/32 finales':'Round of 64','1/16 finales':'Round of 32','1/8 finales':'Round of 16','1/4 finales':'Quarter-finals','1/2 finales':'Semi-finals','finale':'Cup final'};
 function isCup(x){return /coupe|clux|cup/i.test(x.league||'')}
