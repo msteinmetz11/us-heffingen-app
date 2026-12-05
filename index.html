@@ -695,7 +695,7 @@ html.tab-clubhome .hsel,html.tab-homeedit .hsel{display:none}
     <section class="view" id="v-squad" hidden></section>
     <section class="view" id="v-training" hidden></section>
   </main>
-  <p class="asof">As of 4 Dec 2026 · Data from luxembourg.basketball</p>
+  <p class="asof">As of 5 Dec 2026 · Data from luxembourg.basketball</p>
 </div>
 <div id="spband" aria-label="Partners"></div>
 <div class="tabs">
@@ -942,9 +942,9 @@ TEAMS.u22m={key:'u22m',ics:'EHHEF',label:'Men U22',club:'US Heffingen',league:'U
     {id:'u224',date:'2026-11-08',time:'18:00',place:'Reuler',addr:'Hall Sportif, 9768 Reuler',h:'North Fox',a:'US Heffingen',us:84,them:60,lg:'U22 N2'},
     {id:'u225',date:'2026-11-30',time:'19:00',place:'Luxembourg',addr:'hall sportif ISL 1, 36, blv Pierre Dupond, 1430 Luxembourg',h:'Vibball Luxembourg',a:'US Heffingen',us:51,them:71,lg:'U22 N2'}
   ],FIXTURES:[
-    {id:'u227',date:'2026-12-20',time:'14:00',place:'Bettembourg',addr:'centre sportif hall, 30, rue J. H. Polk, 3275 Bettembourg',h:'Nitia Bettembourg',a:'US Heffingen',lg:'U22 N2'},
     {id:'u228',date:'2027-01-11',time:'20:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Mambra Mamer',lg:'U22 N2'},
     {id:'u226',date:'2027-01-22',time:'20:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'BC Mess',lg:'U22 N2'},
+    {id:'u227',date:'2027-01-27',time:'19:00',place:'Bettembourg',addr:'centre sportif hall, 30, rue J. H. Polk, 3275 Bettembourg',h:'Nitia Bettembourg',a:'US Heffingen',lg:'U22 N2'},
     {id:'u229',date:'2027-02-08',time:'20:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'North Fox',lg:'U22 N2'}
   ],TRAINING_WEEK:[],PLAYERS:{alvesngus:{s:'Alves Novaes',g:'Gustavo'},daemsmax:{s:'Daems',g:'Max'},steinmeth:{s:'Steinmetz',g:'Ethan'},elchertun:{s:'Elcheroth',g:'Tun'},solomojam:{s:'Solomon',g:'James'},hessdan:{s:'Hess',g:'Danilo'},rocknil:{s:'Rock',g:'Nils'},schudeger:{s:'Schuder Minden',g:'Gerry'}},BOX:{
     '2026-10-11':{q:[[17,5],[22,10],[29,4],[23,11]],p:[['alvesngus',4,18],['daemsmax',5,6],['steinmeth',7,18],['elchertun',8,7],['solomojam',10,2],['hessdan',13,35],['rocknil',14,5]]},
@@ -2274,7 +2274,7 @@ function welcomeInit(){
 }
 
 /* ---------- Naechtliche Daten von luxembourg.basketball (data/flbb.json, siehe scripts/update-flbb.mjs) ---------- */
-var ASOF_D=new Date(2026,11,4);
+var ASOF_D=new Date(2026,11,5);
 function asof(){try{return ASOF_D.toLocaleDateString(LANG==='en'?'en-GB':LANG,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ASOF_D.toDateString()}}
 var RND={'1/32 finales':'Round of 64','1/16 finales':'Round of 32','1/8 finales':'Round of 16','1/4 finales':'Quarter-finals','1/2 finales':'Semi-finals','finale':'Cup final'};
 function isCup(x){return /coupe|clux|cup/i.test(x.league||'')}
