@@ -695,7 +695,7 @@ html.tab-clubhome .hsel,html.tab-homeedit .hsel{display:none}
     <section class="view" id="v-squad" hidden></section>
     <section class="view" id="v-training" hidden></section>
   </main>
-  <p class="asof">As of 5 Dec 2026 · Data from luxembourg.basketball</p>
+  <p class="asof">As of 6 Dec 2026 · Data from luxembourg.basketball</p>
 </div>
 <div id="spband" aria-label="Partners"></div>
 <div class="tabs">
@@ -733,7 +733,8 @@ var PLAYED=[
   ['2026-11-07','SC','NB',91,97],['2026-11-07','AC','BM',99,71],['2026-11-08','AM','BS',108,45],['2026-11-10','AM','CF',84,61],
   ['2026-11-13','BS','NF',53,100],['2026-11-13','NB','AC',60,113],['2026-11-15','MM','SC',104,56],['2026-11-15','BM','AM',73,86],['2026-11-15','US','BH',88,65],['2026-11-18','BH','CF',78,68],['2026-11-20','US','SC',99,51],
   ['2026-11-21','BS','BH',60,87],['2026-11-21','NB','BM',72,121],['2026-11-21','NF','AM',103,90],['2026-11-22','MM','AC',73,105],['2026-11-25','MM','CF',97,63],['2026-11-27','AM','NB',126,71],['2026-11-28','AC','US',103,71],['2026-11-28','BH','NF',69,81],['2026-11-28','SC','BS',85,95],['2026-11-29','BM','MM',69,85],
-  ['2026-12-02','CF','US',79,59]
+  ['2026-12-02','CF','US',79,59],
+  ['2026-12-05','US','BM',78,74],['2026-12-05','BH','AM',84,100],['2026-12-05','NF','SC',117,69],['2026-12-05','BS','AC',39,128]
 ];
 /* Anpfiff und Halle der gespielten Heffingen-Spiele (Kalender SH Heffingen), Schlüssel = Datum */
 var META={
@@ -749,7 +750,8 @@ var META={
   '2026-11-15':{time:'17:00',place:'Heffingen',addr:HALL},
   '2026-11-20':{time:'20:30',place:'Heffingen',addr:HALL},
   '2026-11-28':{time:'20:00',place:'Contern',addr:'Centre Scolaire et Sportif, 40 rue de Syren, 5316 Contern'},
-  '2026-12-02':{time:'19:00',place:'Luxembourg-Fetschenhof',addr:'Institut National des Sports, 66 route de Trèves, 2630 Luxembourg-Fetschenhof'}
+  '2026-12-02':{time:'19:00',place:'Luxembourg-Fetschenhof',addr:'Institut National des Sports, 66 route de Trèves, 2630 Luxembourg-Fetschenhof'},
+  '2026-12-05':{time:'20:00',place:'Heffingen',addr:HALL}
 };
 /* Pokalspiele (Loterie Nationale Coupe), Ergebnis aus Sicht von US Heffingen */
 var CUPGAMES=[
@@ -758,7 +760,6 @@ var CUPGAMES=[
 ];
 /* Kommende Spiele der ersten Herren-Mannschaft (Nationale 2 Hommes, Kürzel SH) */
 var FIXTURES=[
-  {id:'f11',date:'2026-12-05',time:'20:00',place:'Heffingen',   addr:HALL, h:'US Heffingen',       a:'BC Mess',              cat:'SH',lg:LEAGUE},
   {id:'f12',date:'2026-12-12',time:'20:00',place:'Heffingen',   addr:HALL, h:'US Heffingen',       a:'Nitia Bettembourg',    cat:'SH',lg:LEAGUE},
   {id:'f13',date:'2027-01-10',time:'17:00',place:'Mamer',       addr:'Centre Sportif Nic. Frantz, 1 rue de Bertrange, 8216 Mamer', h:'Mambra Mamer', a:'US Heffingen', cat:'SH',lg:LEAGUE},
   {id:'f14',date:'2027-01-15',time:'20:00',place:'Mondorf',     addr:'Hall sportif Roll Delles, av. des Villes Jumelées, 5612 Mondorf-les-Bains', h:'Avanti Mondorf', a:'US Heffingen', cat:'SH',lg:LEAGUE},
@@ -878,7 +879,7 @@ TEAMS.menc={key:'menc',ics:'SHHEFC',label:'Men C',club:'US Heffingen C',league:'
     '2026-11-08':{q:[[27,17],[20,21],[14,14],[10,20]],p:[['thesenjoe',4,33],['clasenchr',5,2],['wageneluc',6,9],['banzerbob',7,2],['maessim',8,0],['scholtman',9,15],['wampacdan',10,6],['faberjoe',15,4]]},
     '2026-11-20':{p:[['thesenjoe',4,37],['wagenejef','',0],['banzerbob',7,0],['maessim',8,4],['scholtman',9,30],['alvesngus',11,14],['agredaraf',14,0],['faberjoe',15,2]]}
   },
-  table:[["T71 Dudelange B", 8, 8, 0, 641, 424, 16], ["Black Star Mersch B", 7, 6, 1, 412, 318, 13], ["Musel Pikes C", 7, 6, 1, 417, 391, 13], ["Sparta Bertrange C", 8, 4, 4, 507, 475, 12], ["Racing Luxembourg D", 7, 3, 4, 389, 392, 10], ["US Heffingen C", 7, 3, 4, 476, 501, 10], ["Amicale Steesel B", 7, 3, 4, 340, 376, 9], ["AS Soleuvre C", 6, 3, 3, 382, 332, 9], ["Gréngewald Hueschtert C", 7, 1, 6, 372, 442, 8], ["Bascharage Hedgehogs B", 7, 1, 6, 387, 547, 8], ["Nitia Bettembourg B", 7, 1, 6, 305, 430, 7]]};
+  table:[["T71 Dudelange B", 9, 9, 0, 721, 491, 18], ["Black Star Mersch B", 8, 6, 2, 479, 398, 14], ["Musel Pikes C", 7, 6, 1, 417, 391, 13], ["Sparta Bertrange C", 8, 4, 4, 507, 475, 12], ["AS Soleuvre C", 7, 4, 3, 448, 380, 11], ["Racing Luxembourg D", 7, 3, 4, 389, 392, 10], ["US Heffingen C", 7, 3, 4, 476, 501, 10], ["Amicale Steesel B", 7, 3, 4, 340, 376, 9], ["Gréngewald Hueschtert C", 8, 1, 7, 420, 508, 9], ["Bascharage Hedgehogs B", 7, 1, 6, 387, 547, 8], ["Nitia Bettembourg B", 7, 1, 6, 305, 430, 7]]};
 TEAMS.women={key:'women',ics:'SDHEF',label:'Women A',club:'US Heffingen',league:'Nationale 2',heading:'Nationale 2 Women',sub:'Women A · Nationale 2 · 2026/27',live:false,
   T:{SO:"AS Soleuvre",AR:"Arantia Larochette",EP:"BBC East Side Pirates",ME:"BC Mess",BS:"Black Star Mersch",ET:"Etzella Ettelbruck",KS:"Kordall Steelers",RW:"Résidence Walferdange",TH:"Telstar Hesperange",US:"US Heffingen"},
   PLAYED:[
@@ -912,7 +913,9 @@ TEAMS.women={key:'women',ics:'SDHEF',label:'Women A',club:'US Heffingen',league:
     ['2026-11-15','AR','US',52,62],
     ['2026-11-15','RW','BS',66,55],
     ['2026-11-21','BS','US',81,35],['2026-11-21','KS','SO',60,53],['2026-11-22','EP','AR',58,67],['2026-11-22','ET','RW',63,69],
-    ['2026-12-03','US','ET',28,56]
+    ['2026-12-03','US','ET',28,56],
+    ['2026-12-05','AR','BS',53,65],
+    ['2026-12-05','RW','KS',90,77]
   ],
   META:{'2026-11-15':{time:'15:30',place:'Larochette'},'2026-11-21':{time:'18:30',place:'Mersch'},'2026-12-03':{time:'19:30',place:'Heffingen'}},CUPGAMES:[],FIXTURES:[
     {id:'sd3',date:'2026-12-12',time:'17:00',place:'Niederkorn',addr:'Centre Sportif Niederkorn, rue J.B. Scharlé, 4666 Niederkorn',h:"Kordall Steelers",a:"US Heffingen",lg:'Nationale 2'},
@@ -954,7 +957,7 @@ TEAMS.u22m={key:'u22m',ics:'EHHEF',label:'Men U22',club:'US Heffingen',league:'U
     '2026-11-08':{q:[[28,15],[17,12],[22,14],[17,19]],p:[['daemsmax',4,0],['schudeger',5,15],['solomojam',6,0],['elchertun',8,9],['alvesngus',10,12],['hessdan',13,20],['rocknil',14,28]]},
     '2026-11-30':{q:[[12,19],[16,17],[14,16],[9,19]],p:[['schudeger',4,15],['solomojam',5,1],['elchertun',12,5],['hessdan',13,19],['rocknil',14,0],['steinmeth',15,11]]}
   },
-  table:[["Vibball Luxembourg", 6, 5, 1, 417, 337, 11], ["Mambra Mamer", 6, 5, 1, 343, 248, 11], ["US Heffingen", 6, 4, 2, 371, 285, 10], ["North Fox", 6, 2, 4, 331, 392, 7], ["Nitia Bettembourg", 6, 1, 5, 414, 467, 7], ["BC Mess", 6, 1, 5, 271, 418, 5]]};
+  table:[["Mambra Mamer", 7, 6, 1, 420, 319, 13], ["Vibball Luxembourg", 6, 5, 1, 417, 337, 11], ["US Heffingen", 6, 4, 2, 371, 285, 10], ["Nitia Bettembourg", 7, 1, 6, 485, 544, 8], ["North Fox", 6, 2, 4, 331, 392, 7], ["BC Mess", 6, 1, 5, 271, 418, 5]]};
 TEAMS.u16m={key:'u16m',ics:'SCHEF',label:'Men U16',club:'US Heffingen',league:'U16 Division 5',heading:'U16 Division 5 Men',sub:'Men U16 · Division 5 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     {id:'u161',date:'2026-10-03',time:'14:45',place:'Contern',addr:'Centre Scolaire et Sportif, 40, rue de Syren, 5316 Contern',h:'AB Contern B',a:'US Heffingen',us:65,them:64,lg:'U16 Division 5'},
@@ -985,10 +988,10 @@ TEAMS.u14m={key:'u14m',ics:'MIHEF',label:'Men U14',club:'US Heffingen',league:'U
     {id:'u144',date:'2026-10-17',time:'14:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Basket Esch B',us:61,them:60,lg:'U14 Division 4'},
     {id:'u145',date:'2026-10-24',time:'15:15',place:'Niederkorn',addr:'Centre Sportif Niederkorn, rue J.B. Scharlé, 4666 Niederkorn',h:'Kordall Steelers',a:'US Heffingen',us:25,them:115,lg:'U14 Division 4'},
     {id:'u146',date:'2026-11-21',time:'15:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'T71 Dudelange B',us:28,them:76,lg:'U14 Division 4'},
-    {id:'u148',date:'2026-11-28',time:'13:30',place:'Bascharage',addr:'Hall op Acker, 83a, avenue de Luxembourg, 4950 Bascharage',h:'Bascharage Hedgehogs',a:'US Heffingen',us:60,them:96,lg:'U14 Division 4'}
+    {id:'u148',date:'2026-11-28',time:'13:30',place:'Bascharage',addr:'Hall op Acker, 83a, avenue de Luxembourg, 4950 Bascharage',h:'Bascharage Hedgehogs',a:'US Heffingen',us:60,them:96,lg:'U14 Division 4'},
+    {id:'u149',date:'2026-12-05',time:'15:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'AS Soleuvre B',lg:'U14 Division 4',us:26,them:85}
   ],FIXTURES:[
     {id:'u147',date:'2026-11-25',time:'19:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'AS Soleuvre',lg:CUP,round:'Forfeit'},
-    {id:'u149',date:'2026-12-05',time:'15:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'AS Soleuvre B',lg:'U14 Division 4'},
     {id:'u1410',date:'2026-12-12',time:'16:45',place:'Bertrange',addr:'centre sportif \'Atert\', rue Atert, 8005 Bertrange',h:'Sparta Bertrange C',a:'US Heffingen',lg:'U14 Division 4'}
   ],TRAINING_WEEK:[],PLAYERS:{steinmmex:{s:'S.',g:'Mex'},schlampie:{s:'S.',g:'Pierre'},michelosc:{s:'M.',g:'Oscar'},truffoleo:{s:'T.',g:'Leonardo'},rommessam:{s:'R.',g:'Sam'},anthonjul:{s:'A.',g:'Jules'},denamblou:{s:'D.',g:'Louis'},dostermil:{s:'D.',g:'Mil'},schlamlou:{s:'S.',g:'Louis'},oestreeli:{s:'O.',g:'Elijas'},peschosc:{s:'P.',g:'Oscar André'},liziartsh:{s:'L.',g:'Tshiamo'},bauschleo:{s:'B.',g:'Leo'}},BOX:{
     '2026-09-26':{q:[[12,10],[4,15],[19,8],[14,8]],p:[['steinmmex',7,35],['schlampie',8,6],['michelosc',9,2],['truffoleo',12,4],['rommessam',13,0],['anthonjul',14,2]]},
@@ -999,7 +1002,7 @@ TEAMS.u14m={key:'u14m',ics:'MIHEF',label:'Men U14',club:'US Heffingen',league:'U
     '2026-11-21':{q:[[12,18],[7,26],[4,14],[5,18]],p:[['oestreeli',4,2],['dostermil',5,2],['steinmmex',7,20],['schlampie',8,2],['michelosc',10,0],['peschosc',11,0],['truffoleo',12,0],['bauschleo',13,0],['anthonjul',14,2]]},
     '2026-11-28':{q:[[16,28],[9,25],[19,19],[16,24]],p:[['steinmmex',7,45],['dostermil',10,6],['peschosc',11,0],['truffoleo',12,0],['michelosc',13,4],['anthonjul',14,5]]}
   },
-  table:[["Bascharage Hedgehogs", 3, 2, 1, 270, 154, 5], ["T71 Dudelange B", 2, 2, 0, 180, 58, 4], ["Sparta Bertrange C", 3, 1, 2, 159, 243, 4], ["AS Soleuvre B", 2, 1, 1, 95, 165, 3], ["US Heffingen", 2, 0, 2, 88, 172, 2]]};
+  table:[["Bascharage Hedgehogs", 3, 2, 1, 270, 154, 5], ["AS Soleuvre B", 3, 2, 1, 180, 191, 5], ["T71 Dudelange B", 2, 2, 0, 180, 58, 4], ["Sparta Bertrange C", 3, 1, 2, 159, 243, 4], ["US Heffingen", 3, 0, 3, 114, 257, 3]]};
 TEAMS.u19w={key:'u19w',ics:'CDHEF',label:'Women U19',club:'US Heffingen',league:'U19 Division 4',heading:'U19 Division 4 Women',sub:'Women U19 · Division 4 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     {id:'u191',date:'2026-09-26',time:'15:00',place:'Beggen',addr:'Ecole primaire, 26 rue de Rochefort, 2431 Beggen',h:'Zesummen Aktiv',a:'US Heffingen',us:72,them:23,lg:'U19 Division 4'},
@@ -1018,7 +1021,7 @@ TEAMS.u19w={key:'u19w',ics:'CDHEF',label:'Women U19',club:'US Heffingen',league:
     '2026-11-29':{q:[[2,21],[5,13],[8,17],[9,11]],p:[['kriepslou',4,0],['ilievadil',5,3],['kugenesar',9,6],['bendersar',10,6],['hofliglor',11,0],['alvesnisa',12,1],['dondellil',14,8]]},
     '2026-11-30':{q:[[16,9],[13,11],[8,9],[10,16]],p:[['ilievadil',5,8],['dondellil',6,10],['hofliglor',7,0],['meyersnin',8,2],['kugenesar',9,9],['bendersar',10,6],['kieffeell',15,12]]}
   },
-  table:[["Les Sangliers Wooltz B", 3, 3, 0, 187, 92, 6], ["Nitia Bettembourg", 2, 2, 0, 97, 65, 4], ["US Heffingen", 2, 1, 1, 79, 74, 3], ["Zesummen Aktiv", 3, 0, 3, 69, 174, 3], ["Rebound Préizerdaul", 2, 0, 2, 76, 103, 2]]};
+  table:[["Les Sangliers Wooltz B", 3, 3, 0, 187, 92, 6], ["Nitia Bettembourg", 2, 2, 0, 97, 65, 4], ["Rebound Préizerdaul", 3, 1, 2, 151, 124, 4], ["Zesummen Aktiv", 4, 0, 4, 90, 249, 4], ["US Heffingen", 2, 1, 1, 79, 74, 3]]};
 TEAMS.u16w={key:'u16w',ics:'FSHEF',label:'Women U16',club:'US Heffingen',league:'U16 Division 2',heading:'U16 Division 2 Women',sub:'Women U16 · Division 2 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     {id:'w161',date:'2026-09-27',time:'14:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Nitia Bettembourg',us:74,them:39,lg:'U16 Division 2'},
@@ -1027,10 +1030,10 @@ TEAMS.u16w={key:'u16w',ics:'FSHEF',label:'Women U16',club:'US Heffingen',league:
     {id:'w164',date:'2026-10-17',time:'11:00',place:'Echternach',addr:'Hall Sportif, rue de la Chapelle, 6419 Echternach',h:'BBC East Side Pirates',a:'US Heffingen',us:49,them:74,lg:'U16 Division 2'},
     {id:'w165',date:'2026-11-14',time:'14:30',place:'Bertrange',addr:'salle Niki Bettendorf, 2, beim Schlass, 8058 Bertrange',h:'Sparta Bertrange',a:'US Heffingen',us:34,them:59,lg:'U16 Division 2'},
     {id:'w166',date:'2026-11-21',time:'18:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'T71 Dudelange B',us:54,them:65,lg:'U16 Division 2'},
-    {id:'w168',date:'2026-11-28',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'BBC East Side Pirates',us:51,them:60,lg:'U16 Division 2'}
+    {id:'w168',date:'2026-11-28',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'BBC East Side Pirates',us:51,them:60,lg:'U16 Division 2'},
+    {id:'w169',date:'2026-12-05',time:'15:45',place:'Walferdange',addr:'c.s.\'Prince Henri\' nouv. salle, Walferdange',h:'Résidence Walferdange',a:'US Heffingen',lg:'U16 Division 2',us:40,them:96}
   ],FIXTURES:[
     {id:'w167',date:'2026-11-26',time:'17:00',place:'Wasserbillig',addr:'Centre Sportif, route de Luxembourg, 6633 Wasserbillig',h:'BBC East Side Pirates',a:'US Heffingen',lg:CUP,round:'Forfeit'},
-    {id:'w169',date:'2026-12-05',time:'15:45',place:'Walferdange',addr:'c.s.\'Prince Henri\' nouv. salle, Walferdange',h:'Résidence Walferdange',a:'US Heffingen',lg:'U16 Division 2'},
     {id:'w1610',date:'2026-12-13',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Telstar Hesperange',lg:'U16 Division 2'}
   ],TRAINING_WEEK:[],PLAYERS:{kriepslou:{s:'K.',g:'Lou'},glodencha:{s:'G.',g:'Charlyne'},dosterlei:{s:'D.',g:'Léini'},rolleshan:{s:'R.',g:'Hannah'},meyersnin:{s:'M.',g:'Nina'},mortoname:{s:'M.',g:'Amelia Joan'},bendersar:{s:'B.',g:'Sarah'},kieffeell:{s:'K.',g:'Ella'},kugenelen:{s:'K.',g:'Lena'},hofliglor:{s:'H.',g:'Lory Josephine'},pooscha:{s:'P.',g:'Charlotte'},alvesnisa:{s:'A.',g:'Isabella'}},BOX:{
     '2026-09-27':{q:[[17,12],[19,3],[21,7],[17,17]],p:[['kriepslou',4,6],['glodencha',5,9],['dosterlei',6,16],['rolleshan',7,4],['meyersnin',8,2],['mortoname',9,10],['bendersar',10,5],['kieffeell',15,22]]},
@@ -1040,7 +1043,7 @@ TEAMS.u16w={key:'u16w',ics:'FSHEF',label:'Women U16',club:'US Heffingen',league:
     '2026-11-21':{q:[[10,22],[12,7],[16,17],[16,19]],p:[['glodencha',5,4],['dosterlei',6,24],['meyersnin',8,0],['bendersar',10,4],['hofliglor',11,4],['alvesnisa',12,0],['pooscha',14,8],['kieffeell',15,10]]},
     '2026-11-28':{q:[[9,10],[13,20],[10,17],[19,13]],p:[['kriepslou',4,2],['glodencha',5,6],['dosterlei',6,17],['kugenelen',7,0],['meyersnin',8,5],['bendersar',10,4],['hofliglor',11,0],['pooscha',14,0],['kieffeell',15,17]]}
   },
-  table:[["Résidence Walferdange", 3, 3, 0, 211, 145, 6], ["Telstar Hesperange", 3, 2, 1, 182, 181, 5], ["Sparta Bertrange", 3, 2, 1, 158, 134, 5], ["BBC East Side Pirates", 3, 1, 2, 151, 167, 4], ["T71 Dudelange B", 3, 1, 2, 176, 206, 4], ["US Heffingen", 3, 0, 3, 139, 184, 3]]};
+  table:[["Résidence Walferdange", 4, 4, 0, 307, 185, 8], ["Telstar Hesperange", 3, 2, 1, 182, 181, 5], ["Sparta Bertrange", 3, 2, 1, 158, 134, 5], ["T71 Dudelange B", 3, 1, 2, 176, 206, 4], ["BBC East Side Pirates", 3, 1, 2, 151, 167, 4], ["US Heffingen", 4, 0, 4, 179, 280, 4]]};
 TEAMS.u14w={key:'u14w',ics:'FIHEF',label:'Women U14',club:'US Heffingen',league:'U14 Division 1',heading:'U14 Division 1 Women',sub:'Women U14 · Division 1 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     {id:'w141',date:'2026-09-26',time:'14:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Arantia Larochette',us:51,them:75,lg:'U14 Division 1'},
@@ -1051,9 +1054,9 @@ TEAMS.u14w={key:'u14w',ics:'FIHEF',label:'Women U14',club:'US Heffingen',league:
     {id:'w146',date:'2026-11-15',time:'14:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Arantia Larochette',us:50,them:83,lg:'U14 Division 1'},
     {id:'w147',date:'2026-11-22',time:'14:00',place:'Wasserbillig',addr:'Centre Sportif, route de Luxembourg, 6633 Wasserbillig',h:'BBC East Side Pirates',a:'US Heffingen',us:36,them:58,lg:'U14 Division 1'},
     {id:'w148',date:'2026-11-25',time:'19:00',place:'Dudelange',addr:'c.s. Hartmann - salle Grimler, rue Nic Biever, 3425 Dudelange',h:'T71 Dudelange',a:'US Heffingen',us:53,them:77,lg:CUP,round:'1/8 finals'},
-    {id:'w149',date:'2026-11-29',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Gréngewald Hueschtert',us:47,them:62,lg:'U14 Division 1'}
+    {id:'w149',date:'2026-11-29',time:'17:00',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Gréngewald Hueschtert',us:47,them:62,lg:'U14 Division 1'},
+    {id:'w1410',date:'2026-12-05',time:'13:00',place:'Ettelbruck',addr:'Centre sportif du Deich, 9012 Ettelbruck',h:'Etzella Ettelbruck',a:'US Heffingen',lg:'U14 Division 1',us:44,them:79}
   ],FIXTURES:[
-    {id:'w1410',date:'2026-12-05',time:'13:00',place:'Ettelbruck',addr:'Centre sportif du Deich, 9012 Ettelbruck',h:'Etzella Ettelbruck',a:'US Heffingen',lg:'U14 Division 1'},
     {id:'w1411',date:'2026-12-12',time:'15:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'Musel Pikes',lg:'U14 Division 1'}
   ],TRAINING_WEEK:[],PLAYERS:{flicklin:{s:'F.',g:'Lina'},pooscha:{s:'P.',g:'Charlotte'},dosterlei:{s:'D.',g:'Léini'},rolleshan:{s:'R.',g:'Hannah'},mortoname:{s:'M.',g:'Amelia Joan'},maesann:{s:'M.',g:'Anna'},sertznlin:{s:'S.',g:'Lina'},almeidmay:{s:'A.',g:'Mayllene'},cornelmar:{s:'C.',g:'Mara'},sousagoli:{s:'S.',g:'Olivia'},rasquikir:{s:'R.',g:'Kira'},koeniglil:{s:'K.',g:'Lilly Sophie'},dunajlmat:{s:'D.',g:'Matylda'}},BOX:{
     '2026-09-26':{q:[[13,20],[16,11],[11,21],[11,23]],p:[['pooscha',5,0],['dosterlei',6,24],['rolleshan',8,8],['mortoname',9,11],['maesann',10,0],['sertznlin',11,6],['almeidmay',12,0],['cornelmar',13,2],['sousagoli',14,0]]},
@@ -1066,7 +1069,7 @@ TEAMS.u14w={key:'u14w',ics:'FIHEF',label:'Women U14',club:'US Heffingen',league:
     '2026-11-25':{q:[[10,11],[9,21],[19,18],[15,27]],p:[['pooscha',5,7],['dosterlei',6,28],['rolleshan',8,6],['maesann',10,2],['sertznlin',11,10],['almeidmay',12,0],['cornelmar',13,0],['sousagoli',14,0],['rasquikir',15,0]]},
     '2026-11-29':{q:[[11,16],[13,12],[10,18],[13,16]],p:[['koeniglil',4,0],['pooscha',5,6],['dosterlei',6,19],['rolleshan',8,14],['maesann',10,2],['sertznlin',11,6],['flicklin',12,0],['cornelmar',13,0],['sousagoli',14,0]]}
   },
-  table:[["Musel Pikes", 3, 3, 0, 276, 158, 6], ["Arantia Larochette", 3, 3, 0, 241, 152, 6], ["Gréngewald Hueschtert", 3, 2, 1, 164, 174, 5], ["BBC East Side Pirates", 3, 1, 2, 157, 242, 4], ["Etzella Ettelbruck", 3, 0, 3, 160, 202, 3], ["US Heffingen", 3, 0, 3, 133, 203, 3]]};
+  table:[["Musel Pikes", 4, 4, 0, 359, 224, 8], ["Arantia Larochette", 4, 3, 1, 307, 235, 7], ["Gréngewald Hueschtert", 3, 2, 1, 164, 174, 5], ["Etzella Ettelbruck", 4, 1, 3, 239, 246, 5], ["BBC East Side Pirates", 3, 1, 2, 157, 242, 4], ["US Heffingen", 4, 0, 4, 177, 282, 4]]};
 TEAMS.u12m={key:'u12m',ics:'PHHEF',label:'Men U12',club:'US Heffingen',league:'U12',heading:'U12 Men',sub:'Men U12 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     
@@ -2275,7 +2278,7 @@ function welcomeInit(){
 }
 
 /* ---------- Naechtliche Daten von luxembourg.basketball (data/flbb.json, siehe scripts/update-flbb.mjs) ---------- */
-var ASOF_D=new Date(2026,11,5);
+var ASOF_D=new Date(2026,11,6);
 function asof(){try{return ASOF_D.toLocaleDateString(LANG==='en'?'en-GB':LANG,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ASOF_D.toDateString()}}
 var RND={'1/32 finales':'Round of 64','1/16 finales':'Round of 32','1/8 finales':'Round of 16','1/4 finales':'Quarter-finals','1/2 finales':'Semi-finals','finale':'Cup final'};
 function isCup(x){return /coupe|clux|cup/i.test(x.league||'')}
