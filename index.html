@@ -695,7 +695,7 @@ html.tab-clubhome .hsel,html.tab-homeedit .hsel{display:none}
     <section class="view" id="v-squad" hidden></section>
     <section class="view" id="v-training" hidden></section>
   </main>
-  <p class="asof">As of 6 Dec 2026 · Data from luxembourg.basketball</p>
+  <p class="asof">As of 7 Dec 2026 · Data from luxembourg.basketball</p>
 </div>
 <div id="spband" aria-label="Partners"></div>
 <div class="tabs">
@@ -734,7 +734,7 @@ var PLAYED=[
   ['2026-11-13','BS','NF',53,100],['2026-11-13','NB','AC',60,113],['2026-11-15','MM','SC',104,56],['2026-11-15','BM','AM',73,86],['2026-11-15','US','BH',88,65],['2026-11-18','BH','CF',78,68],['2026-11-20','US','SC',99,51],
   ['2026-11-21','BS','BH',60,87],['2026-11-21','NB','BM',72,121],['2026-11-21','NF','AM',103,90],['2026-11-22','MM','AC',73,105],['2026-11-25','MM','CF',97,63],['2026-11-27','AM','NB',126,71],['2026-11-28','AC','US',103,71],['2026-11-28','BH','NF',69,81],['2026-11-28','SC','BS',85,95],['2026-11-29','BM','MM',69,85],
   ['2026-12-02','CF','US',79,59],
-  ['2026-12-05','US','BM',78,74],['2026-12-05','BH','AM',84,100],['2026-12-05','NF','SC',117,69],['2026-12-05','BS','AC',39,128]
+  ['2026-12-05','US','BM',78,74],['2026-12-05','BH','AM',84,100],['2026-12-05','NF','SC',117,69],['2026-12-05','BS','AC',39,128],['2026-12-06','MM','NB',95,49]
 ];
 /* Anpfiff und Halle der gespielten Heffingen-Spiele (Kalender SH Heffingen), Schlüssel = Datum */
 var META={
@@ -855,9 +855,9 @@ TEAMS.menc={key:'menc',ics:'SHHEFC',label:'Men C',club:'US Heffingen C',league:'
     {id:'cp4',date:'2026-10-18',time:'17:00',place:"Heffingen",addr:HALL,h:"US Heffingen C",a:"T71 Dudelange B",us:64,them:87,lg:'Division 2'},
     {id:'cp5',date:'2026-10-24',time:'18:30',place:"Soleuvre",addr:"KUSS Scheierhaff, rue Jean Anen, 4413 Soleuvre",h:"AS Soleuvre C",a:"US Heffingen C",us:50,them:98,lg:'Division 2'},
     {id:'cp6',date:'2026-11-08',time:'17:00',place:"Heffingen",addr:HALL,h:"US Heffingen C",a:"Musel Pikes C",us:71,them:72,lg:'Division 2'},
-    {id:'cp7',date:'2026-11-20',time:'20:30',place:"Bettembourg",addr:"centre sportif hall, 30, rue J. H. Polk, 3275 Bettembourg",h:"Nitia Bettembourg B",a:"US Heffingen C",us:87,them:54,lg:'Division 2'}
+    {id:'cp7',date:'2026-11-20',time:'20:30',place:"Bettembourg",addr:"centre sportif hall, 30, rue J. H. Polk, 3275 Bettembourg",h:"Nitia Bettembourg B",a:"US Heffingen C",us:87,them:54,lg:'Division 2'},
+    {id:'cp8',date:'2026-12-06',time:'18:30',place:"Heffingen",addr:HALL,h:"US Heffingen C",a:"Bascharage Hedgehogs B",us:100,them:33,lg:'Division 2'}
   ],FIXTURES:[
-    {id:'cf2',date:'2026-12-06',time:'18:30',place:"Heffingen",addr:HALL,h:"US Heffingen C",a:"Bascharage Hedgehogs B",lg:'Division 2'},
     {id:'cf3',date:'2026-12-13',time:'18:30',place:"Luxembourg-Limpertsberg",addr:"Tramsschapp Luxembourg, 47a, rue Ermesinde, 1469 Luxembourg-Limpertsberg",h:"Racing Luxembourg D",a:"US Heffingen C",lg:'Division 2'},
     {id:'cf4',date:'2027-01-09',place:"Heffingen",addr:HALL,h:"US Heffingen C",a:"Amicale Steesel B",lg:'Division 2'},
     {id:'cf5',date:'2027-01-16',place:"Heffingen",addr:HALL,h:"US Heffingen C",a:"Gréngewald Hueschtert C",lg:'Division 2'},
@@ -879,7 +879,7 @@ TEAMS.menc={key:'menc',ics:'SHHEFC',label:'Men C',club:'US Heffingen C',league:'
     '2026-11-08':{q:[[27,17],[20,21],[14,14],[10,20]],p:[['thesenjoe',4,33],['clasenchr',5,2],['wageneluc',6,9],['banzerbob',7,2],['maessim',8,0],['scholtman',9,15],['wampacdan',10,6],['faberjoe',15,4]]},
     '2026-11-20':{p:[['thesenjoe',4,37],['wagenejef','',0],['banzerbob',7,0],['maessim',8,4],['scholtman',9,30],['alvesngus',11,14],['agredaraf',14,0],['faberjoe',15,2]]}
   },
-  table:[["T71 Dudelange B", 9, 9, 0, 721, 491, 18], ["Black Star Mersch B", 8, 6, 2, 479, 398, 14], ["Musel Pikes C", 7, 6, 1, 417, 391, 13], ["Sparta Bertrange C", 8, 4, 4, 507, 475, 12], ["AS Soleuvre C", 7, 4, 3, 448, 380, 11], ["Racing Luxembourg D", 7, 3, 4, 389, 392, 10], ["US Heffingen C", 7, 3, 4, 476, 501, 10], ["Amicale Steesel B", 7, 3, 4, 340, 376, 9], ["Gréngewald Hueschtert C", 8, 1, 7, 420, 508, 9], ["Bascharage Hedgehogs B", 7, 1, 6, 387, 547, 8], ["Nitia Bettembourg B", 7, 1, 6, 305, 430, 7]]};
+  table:[["T71 Dudelange B", 9, 9, 0, 721, 491, 18], ["Musel Pikes C", 8, 7, 1, 495, 463, 15], ["Black Star Mersch B", 8, 6, 2, 479, 398, 14], ["Sparta Bertrange C", 8, 4, 4, 507, 475, 12], ["US Heffingen C", 8, 4, 4, 576, 534, 12], ["Racing Luxembourg D", 8, 4, 4, 446, 439, 12], ["AS Soleuvre C", 7, 4, 3, 448, 380, 11], ["Amicale Steesel B", 8, 3, 5, 412, 454, 10], ["Gréngewald Hueschtert C", 8, 1, 7, 420, 508, 9], ["Bascharage Hedgehogs B", 8, 1, 7, 420, 647, 9], ["Nitia Bettembourg B", 8, 1, 7, 352, 487, 8]]};
 TEAMS.women={key:'women',ics:'SDHEF',label:'Women A',club:'US Heffingen',league:'Nationale 2',heading:'Nationale 2 Women',sub:'Women A · Nationale 2 · 2026/27',live:false,
   T:{SO:"AS Soleuvre",AR:"Arantia Larochette",EP:"BBC East Side Pirates",ME:"BC Mess",BS:"Black Star Mersch",ET:"Etzella Ettelbruck",KS:"Kordall Steelers",RW:"Résidence Walferdange",TH:"Telstar Hesperange",US:"US Heffingen"},
   PLAYED:[
