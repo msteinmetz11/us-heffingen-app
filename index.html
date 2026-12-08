@@ -695,7 +695,7 @@ html.tab-clubhome .hsel,html.tab-homeedit .hsel{display:none}
     <section class="view" id="v-squad" hidden></section>
     <section class="view" id="v-training" hidden></section>
   </main>
-  <p class="asof">As of 7 Dec 2026 · Data from luxembourg.basketball</p>
+  <p class="asof">As of 8 Dec 2026 · Data from luxembourg.basketball</p>
 </div>
 <div id="spband" aria-label="Partners"></div>
 <div class="tabs">
@@ -979,7 +979,7 @@ TEAMS.u16m={key:'u16m',ics:'SCHEF',label:'Men U16',club:'US Heffingen',league:'U
     '2026-11-21':{q:[[21,12],[11,19],[25,11],[17,26]],p:[['vyroubjan',5,6],['steinmmex',7,13],['seylerjim',9,18],['fuchskale',11,3],['almeiddei',12,12],['dostermet',13,22],['schlimbas',14,0],['sousagxav',15,0]]},
     '2026-11-28':{q:[[15,9],[16,21],[21,14],[8,27]],p:[['vyroubjan',5,8],['kasstim',6,5],['steinmmex',7,12],['seylerjim',9,12],['fuchskale',11,2],['dostermet',13,17],['schlimbas',14,4]]}
   },
-  table:[["Bascharage Hedgehogs", 3, 3, 0, 168, 101, 6], ["Racing Luxembourg B", 3, 2, 1, 183, 116, 4], ["US Heffingen", 3, 1, 2, 189, 214, 4], ["Mambra Mamer B", 2, 1, 1, 157, 93, 3], ["Kordall Steelers", 3, 0, 3, 101, 274, 3]]};
+  table:[["Bascharage Hedgehogs", 4, 4, 0, 247, 172, 8], ["US Heffingen", 3, 1, 2, 189, 214, 4], ["Racing Luxembourg B", 3, 2, 1, 183, 116, 4], ["Mambra Mamer B", 3, 1, 2, 228, 172, 4], ["Kordall Steelers", 3, 0, 3, 101, 274, 3]]};
 TEAMS.u14m={key:'u14m',ics:'MIHEF',label:'Men U14',club:'US Heffingen',league:'U14 Division 4',heading:'U14 Division 4 Men',sub:'Men U14 · Division 4 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     {id:'u141',date:'2026-09-26',time:'15:30',place:'Heffingen',addr:HALL,h:'US Heffingen',a:'BBC East Side Pirates B',us:49,them:41,lg:'U14 Division 4'},
@@ -2278,7 +2278,7 @@ function welcomeInit(){
 }
 
 /* ---------- Naechtliche Daten von luxembourg.basketball (data/flbb.json, siehe scripts/update-flbb.mjs) ---------- */
-var ASOF_D=new Date(2026,11,7);
+var ASOF_D=new Date(2026,11,8);
 function asof(){try{return ASOF_D.toLocaleDateString(LANG==='en'?'en-GB':LANG,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ASOF_D.toDateString()}}
 var RND={'1/32 finales':'Round of 64','1/16 finales':'Round of 32','1/8 finales':'Round of 16','1/4 finales':'Quarter-finals','1/2 finales':'Semi-finals','finale':'Cup final'};
 function isCup(x){return /coupe|clux|cup/i.test(x.league||'')}
