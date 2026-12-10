@@ -695,7 +695,7 @@ html.tab-clubhome .hsel,html.tab-homeedit .hsel{display:none}
     <section class="view" id="v-squad" hidden></section>
     <section class="view" id="v-training" hidden></section>
   </main>
-  <p class="asof">As of 8 Dec 2026 · Data from luxembourg.basketball</p>
+  <p class="asof">As of 10 Dec 2026 · Data from luxembourg.basketball</p>
 </div>
 <div id="spband" aria-label="Partners"></div>
 <div class="tabs">
@@ -734,7 +734,7 @@ var PLAYED=[
   ['2026-11-13','BS','NF',53,100],['2026-11-13','NB','AC',60,113],['2026-11-15','MM','SC',104,56],['2026-11-15','BM','AM',73,86],['2026-11-15','US','BH',88,65],['2026-11-18','BH','CF',78,68],['2026-11-20','US','SC',99,51],
   ['2026-11-21','BS','BH',60,87],['2026-11-21','NB','BM',72,121],['2026-11-21','NF','AM',103,90],['2026-11-22','MM','AC',73,105],['2026-11-25','MM','CF',97,63],['2026-11-27','AM','NB',126,71],['2026-11-28','AC','US',103,71],['2026-11-28','BH','NF',69,81],['2026-11-28','SC','BS',85,95],['2026-11-29','BM','MM',69,85],
   ['2026-12-02','CF','US',79,59],
-  ['2026-12-05','US','BM',78,74],['2026-12-05','BH','AM',84,100],['2026-12-05','NF','SC',117,69],['2026-12-05','BS','AC',39,128],['2026-12-06','MM','NB',95,49]
+  ['2026-12-05','US','BM',78,74],['2026-12-05','BH','AM',84,100],['2026-12-05','NF','SC',117,69],['2026-12-05','BS','AC',39,128],['2026-12-06','MM','NB',95,49],['2026-12-09','NB','CF',75,99]
 ];
 /* Anpfiff und Halle der gespielten Heffingen-Spiele (Kalender SH Heffingen), Schlüssel = Datum */
 var META={
@@ -2285,7 +2285,7 @@ function welcomeInit(){
 }
 
 /* ---------- Naechtliche Daten von luxembourg.basketball (data/flbb.json, siehe scripts/update-flbb.mjs) ---------- */
-var ASOF_D=new Date(2026,11,8);
+var ASOF_D=new Date(2026,11,10);
 function asof(){try{return ASOF_D.toLocaleDateString(LANG==='en'?'en-GB':LANG,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ASOF_D.toDateString()}}
 var RND={'1/32 finales':'Round of 64','1/16 finales':'Round of 32','1/8 finales':'Round of 16','1/4 finales':'Quarter-finals','1/2 finales':'Semi-finals','finale':'Cup final'};
 function isCup(x){return /coupe|clux|cup/i.test(x.league||'')}
