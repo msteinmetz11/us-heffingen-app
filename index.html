@@ -695,7 +695,7 @@ html.tab-clubhome .hsel,html.tab-homeedit .hsel{display:none}
     <section class="view" id="v-squad" hidden></section>
     <section class="view" id="v-training" hidden></section>
   </main>
-  <p class="asof">As of 14 Dec 2026 · Data from luxembourg.basketball</p>
+  <p class="asof">As of 15 Dec 2026 · Data from luxembourg.basketball</p>
 </div>
 <div id="spband" aria-label="Partners"></div>
 <div class="tabs">
@@ -965,7 +965,7 @@ TEAMS.u22m={key:'u22m',ics:'EHHEF',label:'Men U22',club:'US Heffingen',league:'U
     '2026-11-08':{q:[[28,15],[17,12],[22,14],[17,19]],p:[['daemsmax',4,0],['schudeger',5,15],['solomojam',6,0],['elchertun',8,9],['alvesngus',10,12],['hessdan',13,20],['rocknil',14,28]]},
     '2026-11-30':{q:[[12,19],[16,17],[14,16],[9,19]],p:[['schudeger',4,15],['solomojam',5,1],['elchertun',12,5],['hessdan',13,19],['rocknil',14,0],['steinmeth',15,11]]}
   },
-  table:[["Mambra Mamer", 7, 6, 1, 420, 319, 13], ["Vibball Luxembourg", 6, 5, 1, 417, 337, 11], ["US Heffingen", 6, 4, 2, 371, 285, 10], ["Nitia Bettembourg", 7, 1, 6, 485, 544, 8], ["North Fox", 6, 2, 4, 331, 392, 7], ["BC Mess", 6, 1, 5, 271, 418, 5]]};
+  table:[["Vibball Luxembourg", 7, 6, 1, 507, 384, 13], ["Mambra Mamer", 7, 6, 1, 420, 319, 13], ["US Heffingen", 6, 4, 2, 371, 285, 10], ["Nitia Bettembourg", 7, 1, 6, 485, 544, 8], ["North Fox", 6, 2, 4, 331, 392, 7], ["BC Mess", 7, 1, 6, 318, 508, 6]]};
 TEAMS.u16m={key:'u16m',ics:'SCHEF',label:'Men U16',club:'US Heffingen',league:'U16 Division 5',heading:'U16 Division 5 Men',sub:'Men U16 · Division 5 · 2026/27',live:false,
   T:{},PLAYED:[],META:{},CUPGAMES:[
     {id:'u161',date:'2026-10-03',time:'14:45',place:'Contern',addr:'Centre Scolaire et Sportif, 40, rue de Syren, 5316 Contern',h:'AB Contern B',a:'US Heffingen',us:65,them:64,lg:'U16 Division 5'},
@@ -2294,7 +2294,7 @@ function welcomeInit(){
 }
 
 /* ---------- Naechtliche Daten von luxembourg.basketball (data/flbb.json, siehe scripts/update-flbb.mjs) ---------- */
-var ASOF_D=new Date(2026,11,14);
+var ASOF_D=new Date(2026,11,15);
 function asof(){try{return ASOF_D.toLocaleDateString(LANG==='en'?'en-GB':LANG,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ASOF_D.toDateString()}}
 var RND={'1/32 finales':'Round of 64','1/16 finales':'Round of 32','1/8 finales':'Round of 16','1/4 finales':'Quarter-finals','1/2 finales':'Semi-finals','finale':'Cup final'};
 function isCup(x){return /coupe|clux|cup/i.test(x.league||'')}
