@@ -1214,8 +1214,8 @@ function trainings(){
   return out;
 }
 function standings(){
-  if(TEAM.table){
-    return TEAM.table.map(function(r){return {t:r[0],sp:r[1],w:r[2],l:r[3],pf:r[4],pa:r[5],pts:r[6],d:r[4]-r[5],me:r[0]===CLUB}});
+  if(TEAM.table||TEAM.otable){
+    return (TEAM.table||TEAM.otable).map(function(r){return {t:r[0],sp:r[1],w:r[2],l:r[3],pf:r[4],pa:r[5],pts:r[6],d:r[4]-r[5],me:r[0]===CLUB}});
   }
   var m={};
   Object.keys(T).forEach(function(k){m[T[k]]={t:T[k],w:0,l:0,pf:0,pa:0,me:T[k]===CLUB}});
@@ -1578,7 +1578,7 @@ function vTabelle(){
   st.forEach(function(x,i){
     h+='<tr'+(x.me?' class="me"':'')+'><td>'+(i+1)+'</td><td class="tm">'+esc(x.t)+'</td><td>'+x.sp+'</td><td>'+x.w+'</td><td>'+x.l+'</td><td>'+signed(x.d)+'</td><td>'+x.pts+'</td></tr>';
   });
-  return h+'</tbody></table></div></div><p class="note">'+(TEAM.table?'Official table from luxembourg.basketball (as of '+asof()+').':'Calculated from the results on luxembourg.basketball (as of '+asof()+'): two points for a win, one for a loss, ties broken by the head-to-head games of the teams involved, then by point difference (same rules as the official table).')+'</p>';
+  return h+'</tbody></table></div></div><p class="note">'+(TEAM.table||TEAM.otable?'Official table from luxembourg.basketball (as of '+asof()+').':'Calculated from the results on luxembourg.basketball (as of '+asof()+'): two points for a win, one for a loss, ties broken by the head-to-head games of the teams involved, then by point difference (same rules as the official table).')+'</p>';
 }
 
 function squadStats(){
@@ -2316,6 +2316,22 @@ function flbbMerge(d){
     if(t.table&&main&&d.tables&&d.tables[main]){
       var best=null,bs=-1; d.tables[main].forEach(function(g){if(!g.some(function(r){return isUs(r[0])}))return; var sc=g.filter(function(r){return opps[r[0]]}).length; if(sc>bs){bs=sc;best=g}}); if(best) t.table=best;
     }
+    if(computed&&main&&d.tables&&d.tables[main]){
+      var og=d.tables[main].filter(function(g){return g.some(function(r){return isUs(r[0])})})[0]; if(og) t.otable=og;
+    }
+    var fb=d.box&&d.box[t.ics];
+    if(fb) Object.keys(fb).forEach(function(dt){
+      var b=fb[dt];
+      if(t.BOX[dt]){ if(b.q) t.BOX[dt].q=b.q; return }
+      var key=function(x){return (x.s+'|'+String(x.g).split(' ')[0]).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+      var ascii=function(x){return String(x).normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase()};
+      var p=b.p.map(function(x){
+        var id=Object.keys(t.PLAYERS).filter(function(i){return key(t.PLAYERS[i])===key(x)})[0];
+        if(!id){ id=ascii(x.s).slice(0,6)+ascii(String(x.g).split(' ')[0]).slice(0,3); while(t.PLAYERS[id]) id+='x'; t.PLAYERS[id]={s:x.s,g:x.g} }
+        return [id,x.no,x.pts];
+      });
+      t.BOX[dt]=b.q?{q:b.q,p:p}:{p:p};
+    });
     var old=(t.FIXTURES||[]).concat(t.CUPGAMES||[]), used=[], fix=[], res=[];
     gl.forEach(function(x){
       var home=isUs(x.home)||(!isUs(x.away)&&/heffingen/i.test(x.home)), opp=home?x.away:x.home;

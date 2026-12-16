@@ -1,7 +1,8 @@
 name: Ergebnisse aktualisieren
 on:
   schedule:
-    - cron: '17 1 * * *'
+    - cron: '7,37 * * * *'    # alle 30 Minuten: arbeitet nur, wenn gerade ein Spiel vorbei ist
+    - cron: '47 4,10,16,22 * * *' # 4-mal am Tag: kompletter Abgleich (Kalender, Tabellen, alles)
   workflow_dispatch:
   push:
     paths:
@@ -21,6 +22,8 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/update-flbb.mjs
+        env:
+          QUICK: ${{ github.event.schedule == '7,37 * * * *' && '1' || '' }}
       - name: Commit
         run: |
           git config user.name "flbb-bot"

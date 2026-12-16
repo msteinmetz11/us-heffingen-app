@@ -94,9 +94,75 @@ function parseComp(html) {
   return out;
 }
 
-const result = { updated: new Date().toISOString(), teams: {}, tables: {}, leagues: {} };
+// ---------- Spielstatistiken von der Spielseite ----------
+const YOUTH_INITIALS = ['CDHEF','SCHEF','FSHEF','MIHEF','FIHEF']; // Jugend: Nachname nur als Initiale speichern
+const heffName = code => code.length > 5 ? 'US Heffingen ' + code.slice(5) : 'US Heffingen';
+function titleCase(x) { return x.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); }
+function splitName(full) {
+  const w = full.split(' '); let i = 0;
+  while (i < w.length - 1 && w[i] === w[i].toUpperCase()) i++;
+  if (!i) i = 1;
+  return { s: titleCase(w.slice(0, i).join(' ')), g: w.slice(i).join(' ') };
+}
+// Gibt {q,p} zurueck, oder null wenn die Zahlen nicht exakt zum Endresultat passen.
+function parseMatch(html, g, code) {
+  const us = heffName(code), home = g.home === us;
+  if (!home && g.away !== us) return null;
+  const usPts = home ? g.hs : g.as;
+  const end = html.indexOf('Actions du match');
+  const top = end > 0 ? html.slice(0, end) : html;
+  const heads = [...top.matchAll(/<h3>\s*<img class="imglogo"[^>]*>([\s\S]*?)<\/h3>/g)];
+  let mine = heads.map((m, i) => ({ name: strip(m[1]), body: top.slice(m.index, i + 1 < heads.length ? heads[i + 1].index : top.length) }));
+  let cand = mine.filter(t => t.name === us);
+  if (!cand.length) cand = mine.filter(t => /heffingen/i.test(t.name));
+  if (cand.length !== 1) return null;
+  const p = [];
+  for (const row of cand[0].body.split('digiequipe-item').slice(1)) {
+    const nm = row.match(/<strong>\s*(?:<a [^>]*>)?([\s\S]*?)(?:<\/a>)?\s*<\/strong>/);
+    const no = row.match(/<div class="col-3">\s*(\d*)\s*\*?\s*<\/div>\s*<div class="col-9">/);
+    const pt = row.match(/data-club="[^"]*"><span>\s*(?:<strong>)?\s*(\d+)/);
+    if (!nm || !pt) return null;
+    const n = splitName(strip(nm[1]));
+    if (!n.s || !n.g) continue;
+    if (YOUTH_INITIALS.includes(code)) n.s = n.s[0] + '.';
+    p.push({ s: n.s, g: n.g, no: no && no[1] ? +no[1] : '', pts: +pt[1] });
+  }
+  if (!p.length || p.reduce((a, x) => a + x.pts, 0) !== usPts) return null;
+  const out = { p };
+  // Stand am Viertelende = zeitlich letzter Eintrag des Viertels (nicht der hoechste: Koerbe werden auch zurueckgenommen)
+  const ends = {}, last = {};
+  for (const it of html.split('digiaction-item').slice(1)) {
+    const t = it.match(/col-2">\s*(\d\d:\d\d:\d\d)/), qn = it.match(/col-3"\s*>\s*(\d+)\s*<\/div>/), sc = it.match(/>\s*(\d+)\s*:\s*(\d+)\s*</);
+    if (!t || !qn || !sc) continue;
+    if (!(qn[1] in last) || t[1] > last[qn[1]]) { last[qn[1]] = t[1]; ends[qn[1]] = [+sc[1], +sc[2]]; }
+  }
+  const ns = Object.keys(ends).map(Number).sort();
+  if (ns.length >= 4 && ns.every((n, k) => n === k + 1)) {
+    const q = []; let ph = 0, pa = 0, ok = true;
+    for (const n of ns) {
+      const [h, a] = ends[n];
+      if (h < ph || a < pa) ok = false;
+      q.push(home ? [h - ph, a - pa] : [a - pa, h - ph]); ph = h; pa = a;
+    }
+    if (ok && ph === g.hs && pa === g.as) out.q = q;
+  }
+  return out;
+}
+
+const result = { updated: new Date().toISOString(), teams: {}, tables: {}, leagues: {}, box: {} };
 let prev = null; try { prev = JSON.parse(await readFile('data/flbb.json', 'utf8')); } catch {}
 const comps = new Set();
+
+// Schneller Lauf (alle 30 Minuten): nur arbeiten, wenn gerade ein Spiel vorbei ist, dessen Resultat oder Statistik noch fehlt.
+const luxNow = new Date(new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Luxembourg' }).replace(' ', 'T') + 'Z');
+const ageH = g => (luxNow - new Date(`${g.date}T${g.time && g.time !== '00:00' ? g.time : '12:00'}:00Z`)) / 36e5;
+if (process.env.QUICK && prev) {
+  const due = Object.entries(prev.teams).some(([code, gl]) => gl.some(g => {
+    const h = ageH(g);
+    return !g.ff && h > 1.25 && h < 48 && (g.hs == null || !((prev.box || {})[code] || {})[g.date]);
+  }));
+  if (!due) { console.log('Kein Spiel offen, nichts zu tun.'); process.exit(0); }
+}
 
 for (const code of CODES) {
   const txt = await get(`${B}/layout/themes/flbb/calendar/${code}.ics`, `ics-${code}.ics`);
@@ -119,6 +185,25 @@ for (const c of comps) {
   if (lg.length) result.leagues[c] = lg;
   else if (prev && prev.leagues && prev.leagues[c]) result.leagues[c] = prev.leagues[c];
 }
+
+// Statistiken: vorhandene behalten, fehlende von der Spielseite holen
+const pages = {}; let added = 0;
+for (const code of CODES) {
+  const have = { ...((prev && prev.box && prev.box[code]) || {}) };
+  for (const g of result.teams[code] || []) {
+    if (g.hs == null || g.ff || have[g.date]) continue;
+    if (prev && prev.box && ageH(g) > 24 * 21) continue; // aelter als 3 Wochen: nicht mehr versuchen
+    if (!(g.comp in pages)) pages[g.comp] = (await get(`${B}/c/calendrier-resultat/${g.comp}/x`, `competition-${g.comp}.html`)) || '';
+    const link = (pages[g.comp].match(new RegExp(`href="([^"]*/match/${g.no}/[^"]*)"`)) || [])[1];
+    if (!link) { console.log('Keine Spielseite:', code, g.date, g.no); continue; }
+    const html = await get(new URL(link, B).href, `match-${g.no}.html`);
+    const b = html ? parseMatch(html, g, code) : null;
+    if (b) { have[g.date] = b; added++; } else console.log('Keine gueltige Statistik:', code, g.date, g.no);
+    await new Promise(r => setTimeout(r, 700));
+  }
+  if (Object.keys(have).length) result.box[code] = have;
+}
+console.log('Neue Statistiken:', added);
 
 const n = Object.values(result.teams).reduce((a, g) => a + g.length, 0);
 if (!n) { console.error('Keine Spiele gefunden, alte Datei bleibt.'); process.exit(0); }
